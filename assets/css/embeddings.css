@@ -1,0 +1,101 @@
+/* Embeddings notes post. Builds on the .fx widget styles in fourier.css. See assets/js/embeddings.js. */
+
+.em-split {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: center;
+}
+.em-stack { min-width: 0; }
+.em-cube { aspect-ratio: 1 / 1; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.em-cube:active { cursor: grabbing; }
+.em-cube:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .em-split { grid-template-columns: 1fr; }
+  .em-cube { max-width: 240px; justify-self: center; width: 100%; }
+}
+
+.fx .em-cap {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+  margin: 0.9rem 0 0.35rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  max-width: none;
+}
+
+.em-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.6rem; }
+.em-chip {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.em-chip:hover { border-color: var(--ink-soft); color: var(--ink); }
+.em-chip[aria-pressed="true"] { background: var(--signal); border-color: var(--signal); color: #16130A; }
+
+.em-seg { margin: 0.2rem 0 0.4rem; }
+.em-seg .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+.em-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+@media (max-width: 560px) { .em-two { grid-template-columns: 1fr; } }
+
+.em-bars { display: grid; gap: 0.18rem; }
+.fx .em-bars + .fx-note, .fx .em-two + .fx-note { margin-top: 1rem; }
+.fx .fx-row output { white-space: nowrap; }
+.em-bar {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr 3rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+.em-bar .v { text-align: right; font-variant-numeric: tabular-nums; }
+.em-bar .t { height: 8px; background: var(--line); position: relative; }
+.em-bar .t span { position: absolute; top: 0; bottom: 0; background: var(--teal-soft); }
+.em-bar.top { color: var(--ink); }
+.em-bar.top .t span { background: var(--signal); }
+.em-bar .t.div::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--ink-soft); opacity: 0.5; }
+.em-bar .w { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.em-strips { height: auto; }
+
+.em-analogy {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem;
+  margin: 0.9rem 0 0.6rem;
+  font-family: var(--font-body); font-style: italic; color: var(--ink-soft);
+}
+.em-analogy select {
+  font-family: var(--font-mono); font-style: normal; font-size: 0.8rem;
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line); padding: 0.3rem 0.4rem;
+}
+
+.em-corpus { margin: 0 0 1.6rem; max-width: 62ch; }
+.em-corpus summary { cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--signal-text); }
+.em-corpus ol {
+  font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.55; color: var(--ink-soft);
+  max-height: 16rem; overflow-y: auto; margin: 0.8rem 0; padding: 0.6rem 0 0.6rem 2.6rem;
+  background: var(--surface); border: 1px solid var(--line);
+}
+
+.em-kw { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-soft); margin: 0 0 0.6rem; max-width: none; }
+.em-kw b { color: var(--ink); font-weight: 600; }
+.em-results { display: grid; gap: 0.25rem; margin-bottom: 0.8rem; }
+.em-res {
+  display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.75rem; align-items: center;
+  padding: 0.35rem 0.5rem; border: 1px solid transparent;
+}
+.em-res .s { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-soft); text-align: right; font-variant-numeric: tabular-nums; }
+.em-res .q { font-family: var(--font-body); font-size: 0.95rem; color: var(--ink-soft); position: relative; }
+.em-res .q i { position: absolute; left: 0; bottom: -0.2rem; height: 2px; background: var(--teal-soft); }
+.em-res.top { border-color: var(--signal); background: var(--paper); }
+.em-res.top .q { color: var(--ink); }
+.em-res.top .q i { background: var(--signal); }
+.em-res .ans { font-family: var(--font-mono); font-size: 0.66rem; color: var(--teal); margin-left: 0.4rem; text-transform: uppercase; letter-spacing: 0.06em; }
