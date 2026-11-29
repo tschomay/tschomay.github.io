@@ -12,7 +12,7 @@ They started as one project. I had a reference image I loved — a ship sailing 
 </p>
 
 <p align="justify">
-The honest answer was that they were both good at different things. The blacklight style was cheaper to draw, held up better at low resolution, and was easier to make striking. The hyperreal one got surprisingly close to the mood of that reference image, but it costs a lot more per pixel and every scene needs far more fussing to look right. Neither was the "winner," and cramming them into one app made each one feel like a mode of the other. So I split them up.
+The honest answer was that they were both good at different things. The blacklight style was cheaper to draw, held up better at low resolution, and was easier to make striking. The hyperreal one got surprisingly close to the mood of that reference image, but it costs a lot more per pixel and every scene needs far more fussing to look right. Neither was the "winner." The bigger reason, though, was that they just feel so different: one is a too-perfect sunset, the other is a blacklight poster come to life. They worked better as two independent ideas than as two modes of a single app, where each would always feel like a setting on the other. So I split them up.
 </p>
 
 <p align="justify">
