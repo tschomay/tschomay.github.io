@@ -101,6 +101,22 @@ light/dark both work. Don't put the stylesheet `<link>` as the post's first
 paragraph — Jekyll uses the first paragraph as the `/blog` excerpt, so it
 has to be real text.
 
+Second one: `_posts/2026-11-29-word-arrows.md` (text embeddings, Nov 2026),
+with `assets/js/embeddings.js` + `assets/css/embeddings.css`. It reuses the
+`.fx` widget styles by also loading `fourier.css`, so don't rename or gut
+those classes. Ted's reason for this series, in his words: LLMs and NLP have
+changed how we talk to computers, but they feel like magic, and he wants to
+make the fundamentals tangible. Lessons from his review of that draft:
+
+- **Step count follows the material, not a template.** Four isn't a rule.
+  Split a step when it's doing two jobs, but cap it at 5; ask Ted before
+  going past that.
+- **Every number the prose quotes should be checked against what the widgets
+  actually compute** (ties, thresholds, which pattern appears where). It's
+  easy to write a plausible sentence the interactive part then contradicts.
+- **Corpus or data generated to make a lesson clean is fine, but say so in
+  the post.**
+
 ### The "Philosophy" category
 
 A third register, distinct from modes 1 and 2 above: posts that are
@@ -160,6 +176,14 @@ naming employers/clients/products; add color to the *essence* (gap-finding,
 thought leadership, technical-to-business connection) instead.
 
 Voice notes, regardless of mode:
+- **No em dashes** in post text or widget copy unless one is truly required.
+  Ted finds them embarrassing. Use a period, comma, colon, or parentheses.
+- **Refer to Ted's own earlier posts as "my"**: "my 2017 post", "my Fourier
+  post", not "the Fourier post".
+- **Cross-reference other notes, but never assume the reader has read
+  them.** Links that encourage reading more and making connections are good;
+  the post must still explain whatever it borrows (e.g. say what SVD does
+  rather than "as in the SVD post").
 - First person, honest, a little self-deprecating when true ("the
   implementation isn't doing anything special" is a real line from the
   Auralux post — don't be afraid to say a project isn't technically
