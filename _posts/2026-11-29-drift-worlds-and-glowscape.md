@@ -27,14 +27,14 @@ The honest answer was that they were both good at different things. The blacklig
 </p>
 
 <p align="justify">
-<b>GlowScape</b> is the blacklight one, and it's grown to fourteen scenes — a spiraling velvet tunnel, a city avenue outlined in UV ink, a jungle of neon fronds, crystal caverns, and a drift of pulsing jellyfish, which is probably my favorite.
+<b>GlowScape</b> is the blacklight one, and it's grown to fourteen scenes — a spiraling velvet tunnel, a jungle of neon fronds, crystal caverns, a drift of pulsing jellyfish, and my favorite, a city avenue outlined in UV ink.
 </p>
 
 <p align="center">
 <img src="/assets/images/drift-glow/tunnel.jpg" alt="GlowScape's Velvet Tunnel: swirling bands of purple, teal, orange and green neon spiraling toward a glowing center" style="max-width:560px; width:100%;">
 </p>
 <p align="center">
-<img src="/assets/images/drift-glow/jellies.jpg" alt="GlowScape's Jelly Drift: neon-outlined jellyfish with banded bells and wavy tentacles floating on a dark purple background" style="max-width:560px; width:100%;">
+<img src="/assets/images/drift-glow/neoncity.jpg" alt="GlowScape's Neon Avenue: a street between towers outlined in pink, cyan and yellow neon, lit windows, and a glowing ring sun at the end of the road" style="max-width:560px; width:100%;">
 </p>
 
 <p align="justify">
