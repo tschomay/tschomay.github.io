@@ -117,6 +117,17 @@ make the fundamentals tangible. Lessons from his review of that draft:
 - **Corpus or data generated to make a lesson clean is fine, but say so in
   the post.**
 
+Third one: `_posts/2026-12-19-next-word.md` (how LLMs work, Dec 2026), with
+`assets/js/llm.js` + `assets/css/llm.css`. It loads `fourier.css` and
+`embeddings.css` too and reuses the same sixty-sentence corpus as the word-arrows
+post (copied into `llm.js`), so keep the two corpora identical. Lessons from
+Ted's review: define a visual stand-in in words before leaning on it ("the
+bars" means next-word probabilities, so say that), name the standard terms
+(transformer, parameters/weights, pretraining) instead of vague phrases like
+"every number" or "at the top", and be explicit about what a hand-built demo
+fixes that a real model learns (the attention query). Candidate follow-ups he
+was told about: attention in depth, training, and chat tuning.
+
 ### The "Philosophy" category
 
 A third register, distinct from modes 1 and 2 above: posts that are
