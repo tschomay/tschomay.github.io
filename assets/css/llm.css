@@ -54,7 +54,7 @@ button.em-bar.lm-pick:hover .w, button.em-bar.lm-pick:focus-visible .w { color: 
 .lm-out { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.4rem; }
 .lm-out li { padding: 0.4rem 0.55rem; border: 1px solid transparent; }
 .lm-out li.top { border-color: var(--signal); background: var(--paper); }
-.lm-out .q { font-family: var(--font-body); font-size: 0.98rem; color: var(--ink); margin-right: 0.4rem; }
+.lm-out .q { display: block; font-family: var(--font-body); font-size: 0.98rem; color: var(--ink); margin-bottom: 0.15rem; }
 .lm-out li:not(.top) .q { color: var(--ink-soft); }
 .lm-tag { font-family: var(--font-mono); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 0.5rem; white-space: nowrap; }
 .lm-tag.new { color: var(--teal); }

@@ -290,7 +290,7 @@
         li.appendChild(el("span", "lm-set", `${k} back · temp ${temp.toFixed(1)}`));
         list.appendChild(li);
       });
-      if (!outs.length) note.textContent = "Press Write. Each sentence is one word at a time, each word rolled from the bars in step 2.";
+      if (!outs.length) note.textContent = "Press Write. Each sentence is one word at a time, each word rolled from next-word probabilities like the ones in step 2.";
       else note.textContent = "";
     }
     return draw;

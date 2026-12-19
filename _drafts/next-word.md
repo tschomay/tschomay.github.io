@@ -41,7 +41,7 @@ Real tokenizers work the same way, trained on far more text, with a hundred thou
 
 ## 2. Guess the next word
 
-The simplest way to guess what comes next is to count. Look at the last word, find every place it shows up in the corpus, and tally what came after it. If that's too forgetful, look at the last two words instead, or three. Below, the highlighted words are the ones it's looking at, and the bars are its guess. Tap a word to add it to the sentence.
+The simplest way to guess what comes next is to count. Look at the last word, find every place it shows up in the corpus, and tally what came after it. If that's too forgetful, look at the last two words instead, or three. Below, the highlighted words are the ones it's looking at, and the bars are its guess: the probability of each word coming next. Tap a word to add it to the sentence.
 
 <div class="fx" data-fx="next">
   <p class="eyebrow">Step 2 · Count what comes next</p>
@@ -59,11 +59,11 @@ The simplest way to guess what comes next is to count. Look at the last word, fi
 
 Looking back one word, all it sees is *and*, and after *and* the corpus has *he* and *she* 22% each, plus a pile of verbs. Two words back it sees *crown and*: now it's sure a pronoun comes next, but it's a coin flip which one, because kings wear crowns too. Three, four, five words back, still 50/50. The word that settles it, *queen*, is six words back, and until the window reaches it, counting can't know. At six it says *she*, 100%, but notice why. There's only one thing that has ever followed those six words. It isn't predicting anymore, it's quoting.
 
-This, give or take, is the whole contract of a language model: text in, a probability for every possible next token out. Claude Shannon was building these counting models by hand in 1948, flipping through books to find what followed each word. Everything since has been about making the bars better.
+This, give or take, is the whole contract of a language model: text in, a probability for every possible next token out. Claude Shannon was building these counting models by hand in 1948, flipping through books to find what followed each word. Everything since has been about making those probabilities better.
 
 ## 3. Roll the dice and repeat
 
-To write a sentence, pick a word from the bars, add it, and ask again, until it picks the end. The picking matters. *Temperature* is the knob: at 0 it always takes the top word, at 1 it rolls the dice using the bars as they are, and above 1 it flattens the bars so long shots come up more often. Write a few sentences, or write a hundred and get a tally.
+To write a sentence, pick a next word using those probabilities, add it, and ask again, until it picks the end. The picking matters. *Temperature* is the knob: at 0 it always takes the most likely word, at 1 it rolls the dice using the probabilities exactly as counted, and above 1 it evens them out so long shots come up more often. Write a few sentences, or write a hundred and get a tally.
 
 <div class="fx" data-fx="write">
   <p class="eyebrow">Step 3 · Write on repeat</p>
@@ -121,9 +121,13 @@ With the queen wearing her crown, 77% of the blank's attention lands on *queen*,
 
 ## What a real one adds
 
-A real language model is this, many times over. Each token's arrow has thousands of numbers, not four. It passes through dozens of layers, and each layer has dozens of attention heads, each with its own query, key, and value arrows (I used one arrow for all three jobs to keep it to one picture). Between attention steps, a small network works on each arrow by itself. Every arrow also gets stamped with its position, because my head would treat *queen* the same anywhere in the sentence. At the top, the last token's arrow is compared against every token in the vocabulary, and that comparison is the bars from step 2.
+A real language model is this, many times over. The design is called a *transformer*. Each token's arrow has thousands of numbers, not four. It passes through a stack of dozens of layers, and each layer has dozens of attention heads. Between attention steps, a small network works on each arrow by itself. Every arrow also gets stamped with its position, because my head would treat *queen* the same anywhere in the sentence. After the last layer, the final token's arrow, which by now has soaked up the whole context, is compared against every token in the vocabulary, and that comparison becomes the next-word probabilities, like the ones in step 2.
 
-And nobody builds the heads by hand. Training starts every number at random and, over trillions of tokens, nudges each one to make the actual next token a little more likely. Heads that find subjects, close quotes, or track which character is speaking all fall out of that one goal. When you chat with one, your message is chopped into tokens, and then it's step 3: guess, roll, append, repeat, until it picks the token that means “my turn is over.”
+In my hand-built head, I wrote the query myself. In a real model, nobody does. Each head has three tables of numbers that turn every token's arrow into its query, key, and value (I used one arrow for all three jobs to keep it to one picture). So the query is computed from the token itself: in a trained model, the arrow for *and* in “golden crown and” might get turned into a query that works like “find me a person,” but nobody wrote that down.
+
+Those tables, along with every other number inside the model, are its *parameters* (also called weights), and a big model can have hundreds of billions of them. Nobody sets them by hand. *Pretraining* starts them all at random, then reads through trillions of tokens, and at every one it nudges each parameter a little so the actual next token gets a little more likely. That one goal is the only instruction. When researchers look inside trained models, they find heads that do jobs you could name, like linking a pronoun back to its noun, closing a quote, or copying a name that came up earlier. Plenty of others do something nobody has a tidy name for. Either way, nobody asked for any of them.
+
+When you chat with one, your message is chopped into tokens, and then it's step 3: guess, roll, append, repeat, until it picks the token that means “my turn is over.”
 
 Last time, meaning was a direction. This time, context is a blend of directions, picked by how well they line up with what you're looking for. If you want the hands-on version of where those arrows come from, start with [my word-arrows post](/2026/11/29/word-arrows.html). If you want another idea built from a pile of simple parts, [my Fourier post](/2026/10/10/fourier-by-hand.html) does it with sine waves.
 
