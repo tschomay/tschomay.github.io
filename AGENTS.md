@@ -209,6 +209,16 @@ Voice notes, regardless of mode:
 
 ## Before publishing
 
+- **Run a subagent proofread for non sequiturs on every new post**, before
+  showing Ted the draft. Give a fresh subagent only the post text (not this
+  conversation, so it reads like a newcomer) and ask it to flag every sentence
+  where a "so", "because", "which is why", or implied cause doesn't follow
+  from what the post has actually said, plus any term or visual stand-in used
+  before it's defined. Fix what it finds, or tell Ted why a flag is wrong.
+  Why: the LLM post shipped with "they start from raw bytes instead of
+  letters, so nothing is ever unknown." That's true, but the step in the
+  middle (all text is stored as bytes, and there are only 256 of them) was
+  missing, so it read as a non sequitur. Ted caught it after publishing.
 - Build locally to catch Liquid/markdown errors before pushing (see
   `README.md`/repo history for the Jekyll build workaround needed in some
   sandboxed environments — bundler can be broken there; installing the
